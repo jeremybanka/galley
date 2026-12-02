@@ -299,6 +299,20 @@ dependencies = [
  "indexmap",
  "rustc-hash",
  "serde",
+ "unicode-width",
+]
+
+[[package]]
+name = "dprint-core"
+version = "0.78.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec9cb0adca1fc0d7e0184ddf4513bdfa5c672c82fcb9c89d0303b8010b5bba9c"
+dependencies = [
+ "bumpalo",
+ "hashbrown 0.15.5",
+ "indexmap",
+ "rustc-hash",
+ "serde",
  "serde_json",
  "thiserror",
  "unicode-width",
@@ -331,7 +345,7 @@ name = "dprint-plugin-galley-mdx"
 version = "0.0.0"
 dependencies = [
  "deno_ast",
- "dprint-core",
+ "dprint-core 0.78.0",
  "dprint-core-macros",
  "dprint-development",
  "dprint-plugin-typescript",
@@ -350,7 +364,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "84660e50a2599334c92c35c379e173879c3cde7f15b475d3dcb1c0e4fdc362d8"
 dependencies = [
  "capacity_builder",
- "dprint-core",
+ "dprint-core 0.77.0",
  "dprint-core-macros",
  "dprint-swc-ext 0.28.1",
  "globset",
