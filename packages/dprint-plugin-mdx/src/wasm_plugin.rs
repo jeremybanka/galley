@@ -72,6 +72,7 @@ impl SyncPluginHandler<Configuration> for MdxPluginHandler {
       config_schema_url: format!("https://unpkg.com/{}@{}/schema.json", name, version),
       update_url: None,
       supports_range_formatting: false,
+      skip_stable_format: false,
     }
   }
 
