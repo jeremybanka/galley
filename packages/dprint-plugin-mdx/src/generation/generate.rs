@@ -61,7 +61,7 @@ fn gen_source_file<'a>(source_file: &SourceFile, context: &mut Context<'_, 'a>) 
 
   items.push_condition(if_true(
     "endOfFileNewLine",
-    &|context| Some(context.writer_info.column_number > 0 || context.writer_info.line_number > 0),
+    arena.alloc_resolver(|context| Some(context.writer_info.column_number > 0 || context.writer_info.line_number > 0)),
     Signal::NewLine.into_print_items(arena),
   ));
 
@@ -153,6 +153,7 @@ fn reads_back_decorations<'a>(nodes: &[Node], items: PrintItems<'a>, context: &C
       max_width: line_width,
       use_tabs: false,
       new_line_text: "\n",
+      output_capacity: 0,
     },
   );
   let read = crate::parser::parse_inline_content(&text, context.link_labels(), context.footnote_labels());
@@ -3381,6 +3382,7 @@ fn get_items_text<'a>(items: PrintItems<'a>) -> String {
       max_width: u32::MAX,
       use_tabs: false,
       new_line_text: "",
+      output_capacity: 0,
     },
   )
 }
@@ -3393,6 +3395,7 @@ fn measure_longest_line_width<'a>(items: PrintItems<'a>, max_width: u32) -> usiz
       max_width,
       use_tabs: false,
       new_line_text: "\n",
+      output_capacity: 0,
     },
   );
   // trailing whitespace isn't visible, so ignore it when measuring
