@@ -73,9 +73,11 @@ async function repositoryRoot(directory: string): Promise<string> {
 			// Git worktrees and submodules use a file instead of a directory.
 			if (marker.isDirectory() || marker.isFile()) return current
 		} catch (error) {
-			if (
-				!(error instanceof Error && "code" in error && error.code === "ENOENT")
-			)
+			if (!(
+				error instanceof Error &&
+				"code" in error &&
+				error.code === "ENOENT"
+			))
 				throw error
 		}
 		if (path.dirname(current) === current)
