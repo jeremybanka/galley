@@ -41,7 +41,7 @@
 		"dprint": "0.66.1",
 		"dprint-plugin-malva": "0.16.1",
 		"galley.md": "workspace:*",
-		"knip": "6.51.0",
+		"knip": "6.51.1",
 		"typescript": "7.1.0-dev.20261202.1",
 		"vite-plus": "catalog:"
 	},
