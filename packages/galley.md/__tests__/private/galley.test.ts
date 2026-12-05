@@ -5,12 +5,14 @@ import path from "node:path"
 import { afterEach, describe, expect, test } from "vite-plus/test"
 
 import {
+	Code,
 	compileMarkdown,
 	Markdown,
 	previewMarkdown,
 	runGalley,
 } from "../../src/index.ts"
 
+import codeLineEndings from "#fixtures/compiler/code-line-endings.mdx" with { type: "text" }
 import markdownStructure from "#fixtures/compiler/markdown-formatting.mdx" with { type: "text" }
 import markdownStructureExpected from "#fixtures/compiler/markdown-structure.expected.md" with { type: "text" }
 import embeddedExamples from "#fixtures/compiler/embedded-examples.mdx" with { type: "text" }
@@ -319,6 +321,27 @@ describe("galley documents", () => {
 		await expect(compileMarkdown(input)).rejects.toThrow(error)
 	})
 })
+
+test.each([
+	["a newline", "const a = 1\n", "const a = 1"],
+	["a carriage return and newline", "const a = 1\r\n", "const a = 1"],
+	["two newlines", "const a = 1\n\n", "const a = 1\n"],
+	["no line ending", "const a = 1", "const a = 1"],
+])(
+	"one final line ending closes the last line of code ending in %s",
+	async (_, source, value) => {
+		const { input } = await fixture({
+			"README.mdx": codeLineEndings,
+			"example.ts": source,
+		})
+		expect(await compileMarkdown(input)).toBe(`\`\`\`ts\n${value}\n\`\`\`\n`)
+		expect(Code({ source, lang: "ts" })).toEqual({
+			type: "code",
+			value,
+			lang: "ts",
+		})
+	},
+)
 
 test("built-in components reject extra properties hidden in spreads", async () => {
 	const { Code, Comment, Html } = await import("../../src/runtime.ts")

@@ -71,7 +71,7 @@ Frontmatter must be a YAML mapping, and `galley.output` must be a nonempty liter
 
 ## Source imports
 
-`type: "code"` reads the original file and exports a component. It never executes the source, removes types, or reformats it. `lang` overrides the language inferred from the file extension. galley.md chooses fences that safely contain any backticks in the source.
+`type: "code"` reads the original file and exports a component. It never executes the source, removes types, or reformats it. One final line ending closes the file's last line, so the fence ends with the code rather than an empty line; every other byte is kept, including a deliberate blank last line. `lang` overrides the language inferred from the file extension. galley.md chooses fences that safely contain any backticks in the source.
 
 The same file can be imported with different attributes to create distinct components. Identical attribute maps reuse the same component regardless of key order. The built-in code handler accepts `type` and `lang`; unknown attributes are errors. esbuild also supports `type: "text"` for importing a string you can use in an expression or pass as a prop.
 
@@ -126,7 +126,7 @@ import { Greeting } from "./components.ts"
 <Greeting name="Ada" />
 ```
 
-Use `Markdown({ children: generatedMarkdown })` to include Markdown produced by another tool. Use `Code({ source, lang })` to return a code node. Strings returned by components are text, escaped by the Markdown serializer. Components on their own line produce blocks; components within prose produce inline content.
+Use `Markdown({ children: generatedMarkdown })` to include Markdown produced by another tool. Use `Code({ source, lang })` to return a code node; it reads a final line ending the same way. Strings returned by components are text, escaped by the Markdown serializer. Components on their own line produce blocks; components within prose produce inline content.
 
 Use `Comment` for HTML comments that should remain in the generated Markdown:
 
