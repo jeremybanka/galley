@@ -137,6 +137,14 @@ function HtmlElement(props: {
 	}
 }
 
+/**
+ * A code node's value holds the lines between its fences. One final line
+ * ending closes the source's last line rather than adding an empty one.
+ */
+export function codeValue(source: string): string {
+	return source.replace(/\r?\n$/u, "")
+}
+
 /** A code component returns source text; the serializer owns safe fencing. */
 export function Code(props: { source: string; lang?: string }): Nodes {
 	assertProps("Code", props, ["source", "lang"])
@@ -146,7 +154,7 @@ export function Code(props: { source: string; lang?: string }): Nodes {
 	}
 	return {
 		type: "code",
-		value: source,
+		value: codeValue(source),
 		...(lang === undefined ? {} : { lang }),
 	}
 }

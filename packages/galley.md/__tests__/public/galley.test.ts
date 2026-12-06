@@ -46,7 +46,9 @@ test("keeps inline expression whitespace and treats Markdown imports as data", a
 	const code = parseMarkdown(output).children.find(
 		(node) => node.type === "code",
 	)
-	expect(code?.value).toBe(markdown)
+	// The source's final newline ends its last line inside the fence.
+	expect(markdown.endsWith("\n")).toBe(true)
+	expect(code?.value).toBe(markdown.slice(0, -1))
 })
 
 test("preserves Markdown structure including references, footnotes, tasks, and tables", async () => {
@@ -75,14 +77,17 @@ test("imports one source as distinct code components, reuses identical attribute
 	const output = await compileMarkdown(input)
 	expect(output).toContain("identity passed")
 	expect(output).not.toContain("identity failed")
+	// The file's final newline ends its last line inside the fence.
+	expect(source.endsWith("\n")).toBe(true)
+	const lines = source.slice(0, -1)
 	expect(
 		parseMarkdown(output)
 			.children.filter((node) => node.type === "code")
 			.map(({ value, lang }) => ({ value, lang })),
 	).toEqual([
-		{ value: source, lang: "ts" },
-		{ value: source, lang: "text" },
-		{ value: source, lang: "ts" },
+		{ value: lines, lang: "ts" },
+		{ value: lines, lang: "text" },
+		{ value: lines, lang: "ts" },
 	])
 })
 

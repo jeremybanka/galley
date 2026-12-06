@@ -16,7 +16,7 @@ import { recoverDocument, type PreviewFailure } from "./editor/recovery.ts"
 import { previewNodes } from "./editor/preview-nodes.ts"
 import { eraseTypes } from "./editor/erase-types.ts"
 import { mdxParserOptions } from "./editor/document.ts"
-import { renderMarkdown } from "./runtime.ts"
+import { codeValue, renderMarkdown } from "./runtime.ts"
 import type {
 	CompileOptions,
 	Component,
@@ -101,7 +101,7 @@ async function compileDocument(
 						"Code languages cannot contain newlines or backticks.",
 					)
 				return {
-					contents: `export default function Code(props) { for (const key of Object.keys(props)) { if (key !== "key") throw new Error('Unsupported property "' + key + '" on a code import.') } return ${JSON.stringify({ type: "code", lang, value: source })} }`,
+					contents: `export default function Code(props) { for (const key of Object.keys(props)) { if (key !== "key") throw new Error('Unsupported property "' + key + '" on a code import.') } return ${JSON.stringify({ type: "code", lang, value: codeValue(source) })} }`,
 					loader: "js",
 					watchFiles: [args.path],
 				}
