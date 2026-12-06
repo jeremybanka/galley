@@ -195,6 +195,7 @@ fn config_to_print_options(file_text: &str, config: &Configuration) -> PrintOpti
     max_width: config.line_width,
     use_tabs: false, // ignore tabs, always use spaces
     new_line_text: resolve_new_line_kind(file_text, config.new_line_kind),
+    output_capacity: file_text.len(),
   }
 }
 
