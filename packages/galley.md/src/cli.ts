@@ -95,9 +95,11 @@ async function main() {
 		try {
 			previous = await fs.readFile(result.outputPath, "utf8")
 		} catch (error) {
-			if (
-				!(error instanceof Error && "code" in error && error.code === "ENOENT")
-			)
+			if (!(
+				error instanceof Error &&
+				"code" in error &&
+				error.code === "ENOENT"
+			))
 				throw error
 		}
 		process.stderr.write(
