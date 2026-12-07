@@ -43,6 +43,6 @@ thiserror = "=2.0.21"
 unicode-width = "=0.2.3"
 
 [dev-dependencies]
-dprint-development = "=0.12.1"
+dprint-development = "=0.12.2"
 file_test_runner = "=0.12.1"
 serde_json = "=1.0.156"
