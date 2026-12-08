@@ -70,6 +70,11 @@ export function writeDependencyNotices(root: string, directory: string): void {
 				dependency.repository?.startsWith("https://github.com/dudykr/ddbase")
 			) {
 				files.push(join(directory, "licenses/DDBASE-APACHE"))
+			} else if (
+				dependency.repository === "https://github.com/oxc-project/oxc" &&
+				dependency.license === "MIT"
+			) {
+				files.push(join(directory, "licenses/OXC-MIT"))
 			} else if (dependency.repository === "https://github.com/Nugine/simd") {
 				files.push(join(directory, "licenses/NUGINE-MIT"))
 			} else if (

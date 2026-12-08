@@ -169,15 +169,16 @@ pub fn format_module(source: &str, width: u32) -> Result<String, FormatError> {
     .build();
   // Adding parentheses or moving a chain can change the supplier's subsequent
   // width decisions. Reach its fixed point here, not on the user's next save.
+  let memory = dprint_plugin_typescript::FormatMemory::new();
   let mut current = source.to_string();
   for _ in 0..8 {
     let next = dprint_plugin_typescript::format_text(dprint_plugin_typescript::FormatTextOptions {
       path: std::path::Path::new("galley.tsx"),
       extension: None,
-      text: current.as_str().into(),
+      text: &current,
       config: &config,
       external_formatter: None,
-      arena_pool: None,
+      memory: &memory,
     })
     .map_err(|error| FormatError::Parse(error.to_string()))?;
     match next {
