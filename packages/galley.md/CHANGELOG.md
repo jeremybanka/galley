@@ -1,5 +1,15 @@
 # galley.md
 
+## 0.4.0
+
+### Minor Changes
+
+- 5c362c4: Code imports and Code no longer end their fence with a blank line: one final line ending in the source closes its last line, and every other byte is kept.
+
+### Patch Changes
+
+- 09eb916: Update dprint's Markdown formatter for Galley output and its TypeScript formatter for code embedded in MDX.
+
 ## 0.3.1
 
 ### Patch Changes
