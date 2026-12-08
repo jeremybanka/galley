@@ -86,7 +86,7 @@
 		"@breakage/changesets": "0.1.0",
 		"@types/node": "26.6.11",
 		"@types/vscode": "1.146.0",
-		"breakage": "0.10.2",
+		"breakage": "0.10.3",
 		"shiki": "4.6.0"
 	},
 	"packageManager": "pnpm@12.26.0",
