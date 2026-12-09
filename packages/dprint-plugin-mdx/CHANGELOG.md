@@ -1,5 +1,11 @@
 # dprint-plugin-mdx
 
+## 0.1.4
+
+### Patch Changes
+
+- 09eb916: Update dprint's Markdown formatter for Galley output and its TypeScript formatter for code embedded in MDX.
+
 ## 0.1.3
 
 ### Patch Changes
