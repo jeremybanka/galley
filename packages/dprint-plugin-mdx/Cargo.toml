@@ -32,7 +32,7 @@ path = "tests/html_parser_spec_test.rs"
 harness = false
 
 [dependencies]
-deno_ast = { version = "=0.53.3", features = ["view"] }
+deno_ast = { version = "=0.54.0", features = ["view"] }
 dprint-core = { version = "=0.80.8", features = ["formatting"] }
 dprint-core-macros = "=0.1.0"
 dprint-plugin-typescript = "=0.104.1"
