@@ -339,9 +339,9 @@ dependencies = [
 
 [[package]]
 name = "dprint-development"
-version = "0.12.2"
+version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c72e7cb99f62f48b64fe336370010aedd432458f66be8d69bc87b028dec7a068"
+checksum = "14fcca969ad92ae9878576bedae9d376204e4749870c5dfca09d0f8ab280f29b"
 dependencies = [
  "console",
  "file_test_runner",
