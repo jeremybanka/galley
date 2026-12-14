@@ -33,7 +33,7 @@ harness = false
 
 [dependencies]
 deno_ast = { version = "=0.54.0", features = ["view"] }
-dprint-core = { version = "=0.80.8", features = ["formatting"] }
+dprint-core = { version = "=0.80.9", features = ["formatting"] }
 dprint-core-macros = "=0.1.0"
 dprint-plugin-typescript = "=0.104.1"
 markdown = { version = "=1.0.0", features = ["serde"] }
