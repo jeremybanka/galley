@@ -38,7 +38,7 @@
 		"@dprint/toml": "0.11.3",
 		"@types/node": "26.6.12",
 		"cspell": "10.7.0",
-		"dprint": "0.67.1",
+		"dprint": "0.67.2",
 		"dprint-plugin-malva": "0.16.2",
 		"galley.md": "workspace:*",
 		"knip": "6.57.0",
