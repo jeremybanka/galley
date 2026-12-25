@@ -5,6 +5,6 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 ni = "30.7.0"
 node = "26.15.1"
 pnpm = "12.30.1"
-rust = { version = "1.100.1", components = ["clippy", "rustfmt"], targets = [
+rust = { version = "1.101.0", components = ["clippy", "rustfmt"], targets = [
 	"wasm32-unknown-unknown",
 ] }
