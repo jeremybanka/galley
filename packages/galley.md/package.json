@@ -64,7 +64,7 @@
 		"@types/react": "19.3.4",
 		"@vscode/vsce": "4.1.1",
 		"comline": "0.9.4",
-		"diff": "9.0.0",
+		"diff": "10.0.1",
 		"esbuild": "0.28.2",
 		"hast-util-phrasing": "3.0.1",
 		"hast-util-to-html": "9.0.7",
